@@ -1,0 +1,32 @@
+[package]
+name = "aikido-api-client"
+version = "1.0.0"
+edition = "2021"
+authors = ["@Efestic"]
+description = "A Rust CLI client for the Aikido Security CI API integration"
+license = "MIT"
+repository = "https://github.com/michallis/aikido-api-client.git"
+keywords = ["aikido", "security", "ci", "api", "client"]
+categories = ["command-line-utilities", "development-tools"]
+publish = true
+
+[dependencies]
+clap = { version = "4.4", features = ["derive", "env"] }
+tokio = { version = "1.34", features = ["full"] }
+reqwest = { version = "0.12.25", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+colored = "3.0.0"
+indicatif = "0.18.3"
+dirs = "6.0.0"
+toml = "0.9.8"
+anyhow = "1.0"
+thiserror = "2.0.17"
+
+[[bin]]
+name = "aikido-api-client"
+path = "src/main.rs"
+
+[lib]
+name = "aikido_api_client"
+path = "src/lib.rs"
